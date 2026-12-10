@@ -2,7 +2,7 @@
 
 **Capture the moment. Keep the memory.**
 
-Your little photobooth, anywhere. DuxBooth is a free, privacy-first online photobooth by StackDux. Pick a layout, take photos or import your own, customize a print, and download a PNG, JPEG, or animated GIF. DuxBooth is a standalone MIT-licensed application.
+Your little photobooth, anywhere. DuxBooth is a free, privacy-first online photobooth by StackDux. Pick a layout, take photos or import your own, customize a print, and download a PNG, JPEG, or animated GIF.
 
 Production origin `https://booth.stackdux.com`.
 
@@ -68,7 +68,9 @@ Official references for [Next.js static exports](https://nextjs.org/docs/app/gui
 
 ## Assets and license
 
-The application, original wordmark, geometric strip mark, and vector stickers are published by StackDux under MIT. Fraunces and DM Sans are self-hosted via Fontsource under the SIL Open Font License. The GIF encoder gifenc uses the MIT license. Third-party notices are in `public/licenses`.
+StackDux publishes the application, original wordmark, geometric strip mark, and vector stickers under the [MIT License](LICENSE).
+
+Fraunces and DM Sans are self-hosted via Fontsource under the SIL Open Font License. The GIF encoder gifenc uses the MIT license. See the [third-party license notices](public/licenses/).
 
 The six `public/images/booth-*.webp` photographs were cropped from an original contact sheet generated with the built-in ImageGen tool. They are used as marketing and layout previews. The `public/images/social.png` image uses the same photos.
 
