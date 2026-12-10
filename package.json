@@ -1,0 +1,46 @@
+{
+  "name": "duxbooth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DuxBooth — Free Online Photobooth by StackDux",
+  "author": "StackDux",
+  "license": "MIT",
+  "homepage": "https://booth.stackdux.com",
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/offline.mjs",
+    "preview": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "latest",
+    "@fontsource-variable/fraunces": "latest",
+    "gifenc": "^1.0.3",
+    "lucide-react": "latest",
+    "motion": "latest",
+    "next": "^16.5.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "latest",
+    "tailwindcss": "latest",
+    "typescript": "^6.0.3",
+    "vitest": "latest"
+  }
+}

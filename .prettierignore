@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+pnpm-lock.yaml
+public/images
+test-results
+playwright-report
+.github/modernize
