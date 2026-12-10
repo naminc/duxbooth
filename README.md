@@ -1,5 +1,11 @@
 # DuxBooth
 
+[![Version](https://img.shields.io/github/package-json/v/naminc/duxbooth?branch=main&style=flat-square&label=Version&logo=git&logoColor=white&color=eb6d28)](package.json)
+[![Validate](https://img.shields.io/github/actions/workflow/status/naminc/duxbooth/ci.yml?branch=main&style=flat-square&label=Validate&logo=github&logoColor=white)](https://github.com/naminc/duxbooth/actions/workflows/ci.yml)
+[![Node.js ≥22.14](https://img.shields.io/badge/Node.js-%E2%89%A522.14-43853d?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![Website built with Next.js 16](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://booth.stackdux.com)
+
 **Capture the moment. Keep the memory.**
 
 Your little photobooth, anywhere. DuxBooth is a free, privacy-first online photobooth by StackDux. Pick a layout, take photos or import your own, customize a print, and download a PNG, JPEG, or animated GIF.
