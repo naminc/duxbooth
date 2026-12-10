@@ -28,6 +28,10 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
 }, info) => {
   await page.goto("/");
   await expect(page).toHaveTitle("DuxBooth — Free Online Photobooth");
+  const footer = page.getByRole("contentinfo");
+  await expect(
+    footer.getByRole("link", { name: "naminc", exact: true }),
+  ).toHaveAttribute("href", "https://naminc.dev");
   const skip = page.getByRole("link", { name: "Skip to content" });
   if (info.project.name === "webkit") await skip.focus();
   else await page.keyboard.press("Tab");
@@ -50,6 +54,7 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
     page.getByRole("heading", { name: "Tìm khung ảnh của bạn." }),
   ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await expect(footer).toContainText("Được duy trì bởi naminc.");
 });
 
 test("denied permission falls back to upload, then renders and downloads locally", async ({

@@ -77,3 +77,5 @@ The six `public/images/booth-*.webp` photographs were cropped from an original c
 > Photorealistic editorial vintage Korean analog photo booth sample photo contact sheet for an independent nostalgic photography website. Exactly 3 columns by 2 rows, six equal rectangular photographs edge to edge with zero gutters, no borders, no lettering or graphic elements. Each cell features two stylish young adult friends, one East Asian woman with long black hair in a burgundy sweater and one mixed-race woman with dark curly hair in a warm tan sweater, from chest up against consistent muted olive and pale brown photo booth curtain. Candid relaxed expressions with warm harsh direct 35mm flash, fine film grain, dark edges, rich warm brown, subtle muted dark red, retro indie magazine, real photography. Distinct poses and expressions per cell: laughter, peace sign, cheek to cheek, one covers smile, serious, eyes shut laughing. Faces remain centered away from edges in every cell so an application can crop each cell separately. Landscape canvas 3:2. No frames, marks, text or objects outside the shots.
 
 A little project by StackDux.
+
+Maintained by [naminc](https://naminc.dev).
