@@ -4,6 +4,13 @@ import path from "node:path";
 
 const photo = path.join(process.cwd(), "tests", "fixtures", "synthetic.png");
 
+test.beforeEach(async ({ context }) => {
+  // Tests must not send synthetic visits to the production GA property.
+  await context.route("https://www.googletagmanager.com/gtm.js?*", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: "" }),
+  );
+});
+
 async function enter(page: Page, layout = "polaroid") {
   await page.goto(`/booth/?layout=${layout}`);
   await page.getByRole("button", { name: "Continue to capture" }).click();
@@ -57,10 +64,10 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
   await expect(footer).toContainText("Được duy trì bởi naminc.");
 });
 
-test.describe("optional analytics", () => {
+test.describe("analytics", () => {
   test.use({ serviceWorkers: "block" });
 
-  test("Google Analytics loads only with consent and honors opt-out", async ({
+  test("Google Analytics loads by default and honors opt-out", async ({
     context,
     page,
   }) => {
@@ -85,24 +92,19 @@ test.describe("optional analytics", () => {
     });
 
     await page.goto("/privacy/");
-    await expect(preference).not.toBeChecked();
-    await expect.poll(disabled).toBe(true);
-    expect(tagRequests).toEqual([]);
-
-    await preference.check();
+    await expect(preference).toBeChecked();
     await expect.poll(() => tagRequests).toEqual(["GTM-MDDBLSKH"]);
     await expect.poll(disabled).toBe(false);
-
-    await page.reload();
-    await expect(preference).toBeChecked();
-    await expect.poll(() => tagRequests).toHaveLength(2);
 
     await preference.uncheck();
     await expect.poll(disabled).toBe(true);
     await page.reload();
     await expect(preference).not.toBeChecked();
     await expect.poll(disabled).toBe(true);
-    expect(tagRequests).toHaveLength(2);
+    expect(tagRequests).toHaveLength(1);
+
+    await preference.check();
+    await expect.poll(() => tagRequests).toHaveLength(2);
   });
 });
 

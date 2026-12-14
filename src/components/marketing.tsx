@@ -490,11 +490,11 @@ export function MarketingPage({
           "Ảnh được giữ trong bộ nhớ trong phiên. Nếu bật khôi phục cục bộ, phiên và ảnh sẽ được lưu vào IndexedDB của trình duyệt. Tắt khôi phục sẽ xóa bản đã lưu. Xóa phiên sẽ dọn cả phiên đang mở và phiên đã lưu. Ngôn ngữ đã chọn được lưu trên thiết bị. Bộ nhớ ngoại tuyến chỉ chứa tài nguyên ứng dụng.",
         )}
       </p>
-      <h2 id="analytics">{t("Optional analytics", "Thống kê tùy chọn")}</h2>
+      <h2 id="analytics">{t("Analytics", "Thống kê")}</h2>
       <p>
         {t(
-          "Google Analytics is off by default. If you enable it, Google receives site usage data, such as page visits and basic browser information. DuxBooth keeps camera frames, photos, and editor content on your device. This browser remembers your choice, and you can turn analytics off here at any time.",
-          "Google Analytics mặc định tắt. Nếu bạn bật, Google sẽ nhận dữ liệu sử dụng trang, chẳng hạn như lượt truy cập và thông tin cơ bản về trình duyệt. DuxBooth giữ khung hình máy ảnh, ảnh và nội dung chỉnh sửa trên thiết bị của bạn. Trình duyệt lưu lựa chọn này và bạn có thể tắt thống kê tại đây bất cứ lúc nào.",
+          "Google Analytics runs automatically when you visit DuxBooth. Google receives site usage data, such as page visits and basic browser information. Camera frames, photos, and editor content stay on your device and are not sent to analytics. You can turn analytics off here; this browser remembers your choice.",
+          "Google Analytics tự chạy khi bạn truy cập DuxBooth. Google nhận dữ liệu sử dụng trang, chẳng hạn như lượt truy cập và thông tin cơ bản về trình duyệt. Khung hình máy ảnh, ảnh và nội dung chỉnh sửa vẫn ở trên thiết bị của bạn và không được gửi đến dịch vụ thống kê. Bạn có thể tắt thống kê tại đây; trình duyệt sẽ ghi nhớ lựa chọn này.",
         )}
       </p>
       <AnalyticsPreference />

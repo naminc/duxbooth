@@ -29,9 +29,9 @@ let temporaryPreference: boolean | undefined;
 function getPreference() {
   if (temporaryPreference !== undefined) return temporaryPreference;
   try {
-    return localStorage.getItem(preferenceKey) === "enabled";
+    return localStorage.getItem(preferenceKey) !== "disabled";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -49,8 +49,8 @@ function subscribe(onChange: () => void) {
 
 function setPreference(enabled: boolean) {
   try {
-    if (enabled) localStorage.setItem(preferenceKey, "enabled");
-    else localStorage.removeItem(preferenceKey);
+    if (enabled) localStorage.removeItem(preferenceKey);
+    else localStorage.setItem(preferenceKey, "disabled");
     temporaryPreference = undefined;
   } catch {
     temporaryPreference = enabled;
@@ -59,6 +59,7 @@ function setPreference(enabled: boolean) {
 }
 
 function useAnalyticsPreference() {
+  // Keep the server snapshot inert until the stored opt-out is read in the browser.
   return useSyncExternalStore(subscribe, getPreference, () => false);
 }
 
