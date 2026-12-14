@@ -57,6 +57,55 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
   await expect(footer).toContainText("Được duy trì bởi naminc.");
 });
 
+test.describe("optional analytics", () => {
+  test.use({ serviceWorkers: "block" });
+
+  test("Google Analytics loads only with consent and honors opt-out", async ({
+    context,
+    page,
+  }) => {
+    const tagRequests: string[] = [];
+    await context.route(
+      "https://www.googletagmanager.com/gtm.js?*",
+      async (route) => {
+        tagRequests.push(
+          new URL(route.request().url()).searchParams.get("id") ?? "",
+        );
+        await route.fulfill({
+          contentType: "application/javascript",
+          body: "",
+        });
+      },
+    );
+
+    const disabled = () =>
+      page.evaluate(() => Reflect.get(window, "ga-disable-G-XEKPJ02578"));
+    const preference = page.getByRole("checkbox", {
+      name: "Allow Google Analytics",
+    });
+
+    await page.goto("/privacy/");
+    await expect(preference).not.toBeChecked();
+    await expect.poll(disabled).toBe(true);
+    expect(tagRequests).toEqual([]);
+
+    await preference.check();
+    await expect.poll(() => tagRequests).toEqual(["GTM-MDDBLSKH"]);
+    await expect.poll(disabled).toBe(false);
+
+    await page.reload();
+    await expect(preference).toBeChecked();
+    await expect.poll(() => tagRequests).toHaveLength(2);
+
+    await preference.uncheck();
+    await expect.poll(disabled).toBe(true);
+    await page.reload();
+    await expect(preference).not.toBeChecked();
+    await expect.poll(disabled).toBe(true);
+    expect(tagRequests).toHaveLength(2);
+  });
+});
+
 test("denied permission falls back to upload, then renders and downloads locally", async ({
   page,
 }, info) => {

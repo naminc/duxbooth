@@ -52,6 +52,8 @@ The editor loads when the user reaches the editing step. Capture normalizes came
 
 Photos stay in browser memory by default. Opt-in recovery saves the active session and photos in this browser’s IndexedDB. Turning recovery off clears the saved data. Delete session clears the current session and its saved copy. The service worker precaches public application assets only. The browser stores the selected language locally.
 
+Google Analytics is off by default. Visitors can opt in or out in the Privacy page. Opting in loads Google Tag Manager container `GTM-MDDBLSKH`, which routes usage data to GA4 destination `G-XEKPJ02578`. The app does not send photos, camera frames, or editor content to analytics.
+
 Current Chrome, Edge, Firefox, and Safari support the APIs used in the core upload and export workflow. Camera availability depends on permissions, browser settings, hardware, and HTTPS. Camera switching, fullscreen, file sharing, and installation vary by device. The share control downloads a copy when file sharing is unavailable. Safari can use pixel color transforms where Canvas filters are unavailable. Imports accept browser-decodable JPEG, PNG, WebP, AVIF, and GIF under 30 MB. Animated imports supply a still image. GIF output is available for layouts with at least two photos.
 
 Test with real hardware before rollout:

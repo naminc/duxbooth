@@ -7,6 +7,7 @@
 - [x] Add the editor, eleven frame templates, stickers, and history.
 - [x] Add English and Vietnamese, keyboard controls, local recovery, and the offline app shell.
 - [x] Add optional animated GIF export, SEO, automated tests, and static hosting instructions.
+- [x] Add opt-in Google Analytics and document how to turn it off.
 
 ## Physical-device verification
 

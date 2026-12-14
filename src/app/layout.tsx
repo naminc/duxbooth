@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/fraunces/wght-italic.css";
+import { Analytics } from "@/components/analytics";
 import { Footer, Header, Offline, SkipLink } from "@/components/chrome";
 import { LanguageProvider } from "@/components/language";
 import "./globals.css";
@@ -73,6 +74,7 @@ export default function RootLayout({
           <main id="content">{children}</main>
           <Footer />
           <Offline />
+          <Analytics />
         </LanguageProvider>
       </body>
     </html>
