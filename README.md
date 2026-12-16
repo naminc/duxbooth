@@ -86,4 +86,4 @@ The six `public/images/booth-*.webp` photographs were cropped from an original c
 
 A little project by StackDux.
 
-Maintained by [naminc](https://naminc.dev).
+Built by [naminc](https://naminc.dev/).

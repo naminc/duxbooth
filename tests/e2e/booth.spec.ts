@@ -38,7 +38,7 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
   const footer = page.getByRole("contentinfo");
   await expect(
     footer.getByRole("link", { name: "naminc", exact: true }),
-  ).toHaveAttribute("href", "https://naminc.dev");
+  ).toHaveAttribute("href", "https://naminc.dev/");
   const skip = page.getByRole("link", { name: "Skip to content" });
   if (info.project.name === "webkit") await skip.focus();
   else await page.keyboard.press("Tab");
@@ -61,7 +61,7 @@ test("home, gallery, language, and keyboard navigation fit the viewport", async 
     page.getByRole("heading", { name: "Tìm khung ảnh của bạn." }),
   ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await expect(footer).toContainText("Được duy trì bởi naminc.");
+  await expect(footer).toContainText("Được tạo bởi naminc.");
 });
 
 test.describe("analytics", () => {

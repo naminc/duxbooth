@@ -128,8 +128,8 @@ export function Footer() {
             {t("A little project by StackDux.", "Một dự án nhỏ của StackDux.")}
           </p>
           <p>
-            {t("Maintained by", "Được duy trì bởi")}{" "}
-            <a href="https://naminc.dev">naminc</a>.
+            {t("Built by", "Được tạo bởi")}{" "}
+            <a href="https://naminc.dev/">naminc</a>.
           </p>
         </div>
         <nav aria-label={t("Footer navigation", "Điều hướng cuối trang")}>
